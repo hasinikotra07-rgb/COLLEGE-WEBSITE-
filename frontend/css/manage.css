@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f9;
+}
+
+/* Main container */
+.container {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.filters select {
+    padding: 8px;
+    width: 200px;
+}
+
+/* Action buttons */
+.actions {
+    margin-bottom: 15px;
+}
+
+.actions button {
+    background: #2f6fed;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    margin-right: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.actions button:hover {
+    background: #244fc7;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header row */
+thead tr {
+    background: #2f6fed;
+    color: white;
+}
+
+/* Header cells */
+th {
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Table cells */
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Inputs inside table */
+td input {
+    width: 95%;
+    padding: 6px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+/* Row action buttons */
+td button {
+    background: #2f6fed;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin: 2px;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+td button:hover {
+    background: #244fc7;
+}
+
+/* Delete button special color */
+td button:last-child {
+    background: #e53935;
+}
+
+td button:last-child:hover {
+    background: #c62828;
+}

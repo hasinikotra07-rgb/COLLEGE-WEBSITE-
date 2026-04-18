@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="sidebar">
+    <button onclick="loadPage('faculty.html')">Faculty</button>
+    <button onclick="loadPage('students.html')">Students</button>
+    <button onclick="loadPage('hod.html')">HOD</button>
+    <button onclick="alert('Suggestions page')">Suggestions</button>
+  </div>
+
+  <div class="content">
+    <iframe id="contentFrame"></iframe>
+  </div>
+
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

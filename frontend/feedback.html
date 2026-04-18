@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Feedback Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:#eef1ff;
+            padding: 20px;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #dbe4ff;
+            font-weight: bold;
+        }
+
+        .category-column {
+            background: #f0f0f0;
+            font-weight: bold;
+            width: 180px;
+        }
+
+        .star {
+            font-size: 22px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        .star.selected {
+            color: gold;
+        }
+
+        select, button {
+            padding: 8px;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Faculty Feedback Form</h2>
+
+    <!-- DROPDOWNS -->
+    <label>Select Branch: </label>
+    <select id="branchSelect" onchange="loadYears()">
+        <option value="">-- Select Branch --</option>
+        <option value="CSE">CSE</option>
+        <option value="EIE">EIE</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+        <option value="CIVIL">CIVIL</option>
+        <option value="PHARMACY">PHARMACY</option>
+    </select>
+
+    <label>Select Year: </label>
+    <select id="yearSelect" onchange="loadSems()">
+        <option value="">-- Select Year --</option>
+    </select>
+
+    <label>Select Semester: </label>
+    <select id="semSelect" onchange="loadSubjects()">
+        <option value="">-- Select Semester --</option>
+    </select>
+
+    <!-- FEEDBACK TABLE -->
+    <table id="feedbackTable"></table>
+
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+</div>
+
+
+
+<script>
+/* ============================
+      SUBJECT LISTS
+   ============================ */
+
+const subjects = {
+    CSE: {
+  "1-1": [
+    { code: "HU-101", name: "Basic English" },
+    { code: "SC-102", name: "Engineering Mathematics" },
+    { code: "SC-103", name: "Basic Physics" },
+    { code: "SC-104", name: "General Engineering Chemistry" },
+    { code: "SC-105", name: "Basic Electrical & Electronics Engineering" },
+    { code: "ME-106", name: "Basic Engineering Drawing" },
+    { code: "ME-107", name: "Basic AutoCAD Lab" },
+    { code: "EC-108", name: "Basic EEE Lab" },
+    { code: "SC-109", name: "Basic Science Lab" },
+    { code: "CS-110", name: "Basic Computer Science Lab" }
+  ],
+  "1-2": [
+    { code: "HU-201", name: "Advanced English" },
+    { code: "SC-202", name: "Engineering Mathematics" },
+    { code: "SC-203", name: "Applied Physics" },
+    { code: "SC-204", name: "Engineering Chemistry & Environmental Studies" },
+    { code: "CS-205", name: "Programming in C" },
+    { code: "ME-206", name: "Advanced Engineering Drawing" },
+    { code: "ME-207", name: "Advanced AutoCAD Lab" },
+    { code: "CS-208", name: "Basic Animation Lab" },
+    { code: "CS-209", name: "Applied Science Lab" },
+    { code: "CS-210", name: "Programming in C Lab" }
+  ],
+  "2-3": [
+    { code: "SC-301", name: "Applied Engineering Mathematics" },
+    { code: "EC-302", name: "Digital Electronics" },
+    { code: "CS-303", name: "Computer Architecture" },
+    { code: "CS-304", name: "Data Structures" },
+    { code: "CS-305", name: "OOPS Through C++" },
+    { code: "CS-306", name: "Data Structures Lab" },
+    { code: "CS-307", name: "C++ Lab" },
+    { code: "EC-308", name: "Digital Electronics Lab" },
+    { code: "CS-309", name: "Multimedia Technologies Lab" },
+    { code: "HU-310", name: "Communication & Life Skills Lab" }
+  ],
+  "2-4": [
+    { code: "SC-401", name: "Advanced Engineering Mathematics" },
+    { code: "CS-402", name: "RDBMS" },
+    { code: "CS-403", name: "Java Programming" },
+    { code: "CS-404", name: "Computer Hardware & Networking" },
+    { code: "CS-405", name: "Operating Systems" },
+    { code: "CS-406", name: "RDBMS Lab" },
+    { code: "CS-407", name: "Java Programming Lab" },
+    { code: "CS-408", name: "Computer Hardware & Networking Lab" },
+    { code: "CS-409", name: "Microprocessors Lab" },
+    { code: "HU-410", name: "Employability Skills Lab" }
+  ],
+  "3-5": [
+    { code: "ME-501", name: "Industrial Management & Entrepreneurship" },
+    { code: "CS-502", name: "Web Designing" },
+    { code: "CS-503", name: "Python Programming" },
+    { code: "CS-574", name: ".NET Programming Through C#" },
+    { code: "CS-585", name: "Cryptography & Network Security" },
+    { code: "CS-506", name: "Web Designing Lab" },
+    { code: "CS-507", name: "Python Programming Lab" },
+    { code: "CS-578", name: ".NET Programming Through C# Lab" },
+    { code: "CS-509", name: "System Administration Lab" },
+    { code: "CS-510", name: "Project Work" }
+  ]
+},
+ EEE: {
+    "1-1": [
+      { code: "HU-101", name: "Basic English" },
+      { code: "SC-102", name: "Basic Engineering Mathematics" },
+      { code: "SC-103", name: "Basic Physics" },
+      { code: "SC-104", name: "General Engineering Chemistry" },
+      { code: "EC-105", name: "Basic Electrical & Electronics Engineering" },
+      { code: "ME-106", name: "Basic Engineering Drawing" },
+      { code: "ME-107", name: "Basic AutoCAD Lab" },
+      { code: "EC-108", name: "Basic Electrical & Electronics Engineering Lab" },
+      { code: "SC-109", name: "Basic Science Lab" },
+      { code: "CS-110", name: "Basic Computer Science Lab" }
+    ],
+
+    "1-2": [
+      { code: "HU-201", name: "Advanced English" },
+      { code: "SC-202", name: "Engineering Mathematics" },
+      { code: "SC-203", name: "Applied Physics" },
+      { code: "SC-204", name: "Engineering Chemistry & Environmental Studies" },
+      { code: "CS-205", name: "Programming in C" },
+      { code: "ME-206", name: "Advanced Engineering Drawing" },
+      { code: "ME-207", name: "Advanced AutoCAD Lab" },
+      { code: "EE-208", name: "Basic Electrical Workshop Lab" },
+      { code: "SC-209", name: "Applied Science Lab" },
+      { code: "CS-210", name: "Programming in C Lab" }
+    ],
+
+    "2-3": [
+      { code: "SC-301", name: "Applied Engineering Mathematics" },
+      { code: "EC-302", name: "Digital Electronics" },
+      { code: "EC-303", name: "Electronic Devices & Circuits" },
+      { code: "EE-304", name: "Electrical & Electronic Measuring Instruments" },
+      { code: "EE-305", name: "Electrical Circuits" },
+      { code: "EC-306", name: "Electronic Devices Lab" },
+      { code: "EE-307", name: "Circuits Lab" },
+      { code: "EC-308", name: "Digital Electronics Lab" },
+      { code: "EE-309", name: "Electrical Measurements Lab" },
+      { code: "HU-310", name: "Communication & Life Skills Lab" }
+    ],
+
+    "2-4": [
+      { code: "SC-401", name: "Advanced Engineering Mathematics" },
+      { code: "EE-402", name: "DC Machines & Batteries" },
+      { code: "EE-403", name: "AC Machines" },
+      { code: "ME-414", name: "Basic Mechanical Engineering" },
+      { code: "EE-405", name: "Electrical Power Systems" },
+      { code: "EE-406", name: "Electrical Engineering Drawing" },
+      { code: "EE-407", name: "DC Machines Lab" },
+      { code: "EE-408", name: "Electrical CAD Lab" },
+      { code: "EE-409", name: "AC Machines Lab" },
+      { code: "HU-410", name: "Employability Skills Lab" }
+    ],
+
+    "3-5": [
+      { code: "ME-501", name: "Industrial Management & Entrepreneurship" },
+      { code: "EE-502", name: "AC Motors" },
+      { code: "EE-503", name: "Power Electronics" },
+      { code: "EE-584", name: "Electrical Estimation & Utilization" },
+      { code: "EE-575", name: "Switchgear & Protection" },
+      { code: "EE-506", name: "AC Motors Lab" },
+      { code: "EE-507", name: "Power Electronics Lab" },
+      { code: "EE-508", name: "Programmable Logic Controllers Lab" },
+      { code: "EE-509", name: "Electrical Installation Lab" },
+      { code: "EE-510", name: "Project Work" }
+    ]
+  }
+};
+
+
+
+
+/* ============================
+      DROPDOWN FUNCTIONS
+   ============================ */
+
+function loadYears() {
+    document.getElementById("feedbackTable").innerHTML = "";
+    document.getElementById("yearSelect").innerHTML = `
+        <option value="">-- Select Year --</option>
+        <option value="1">1st Year</option>
+        <option value="2">2nd Year</option>
+        <option value="3">3rd Year</option>
+    `;
+}
+
+function loadSems() {
+    document.getElementById("feedbackTable").innerHTML = "";
+    let y = document.getElementById("yearSelect").value;
+    let sem = document.getElementById("semSelect");
+
+    sem.innerHTML = `<option value="">-- Select Semester --</option>`;
+
+    if (y == "1") {
+        sem.innerHTML += `<option value="1">Semester 1</option>`;
+        sem.innerHTML += `<option value="2">Semester 2</option>`;
+    } 
+    else if (y == "2") {
+        sem.innerHTML += `<option value="3">Semester 3</option>`;
+        sem.innerHTML += `<option value="4">Semester 4</option>`;
+    }
+    else if (y == "3") {
+        sem.innerHTML += `<option value="5">Semester 5</option>`;
+    }
+}
+
+
+/* ============================
+      GENERATE FEEDBACK TABLE
+   ============================ */
+
+function loadSubjects() {
+    let branch = document.getElementById("branchSelect").value;
+    let year = document.getElementById("yearSelect").value;
+    let sem = document.getElementById("semSelect").value;
+
+    if (!branch || !year || !sem) return;
+
+    let key = year + "-" + sem;
+
+    if (!subjects[branch] || !subjects[branch][key]) {
+        alert("Subjects not available for selected option");
+        return;
+    }
+
+    let subs = subjects[branch][key];
+    let table = document.getElementById("feedbackTable");
+
+    /* ---------- TABLE HEADER ---------- */
+    let html = `
+        <tr>
+            <th class="category-column">Category</th>
+    `;
+
+    subs.forEach(sub => {
+        html += `<th>${sub.code}</th>`;
+    });
+
+    html += `</tr>`;
+
+    /* ---------- CATEGORIES ---------- */
+    let categories = [
+        "Subject Knowledge",
+        "Clarity of Teaching",
+        "Teaching Methodology",
+        "Communication Skills",
+        "Class Management",
+        "Doubt Clarification",
+        "Student Support",
+        "Punctuality",
+        "Student Engagement",
+        "Overall Satisfaction"
+    ];
+
+    categories.forEach((cat, cIndex) => {
+        html += `<tr><td class="category-column">${cat}</td>`;
+
+        subs.forEach((sub, sIndex) => {
+            html += `<td id="${cIndex}-${sIndex}">`;
+
+            for (let i = 1; i <= 5; i++) {
+                html += `<span class="star" onclick="setRating(${cIndex},${sIndex},${i})">★</span>`;
+            }
+
+            html += `</td>`;
+        });
+
+        html += `</tr>`;
+    });
+
+    table.innerHTML = html;
+
+    /* ---------- SUBJECT NAMES BELOW TABLE ---------- */
+    let namesHtml = `<br><h3>Subject List</h3>`;
+    subs.forEach(sub => {
+        namesHtml += `<p><b>${sub.code}</b> – ${sub.name}</p>`;
+    });
+
+    table.insertAdjacentHTML("afterend", namesHtml);
+}
+
+
+
+/* ============================
+      STAR RATING LOGIC
+   ============================ */
+
+function setRating(category, subjectIndex, value, element) {
+    let td = document.getElementById(`${category}-${subjectIndex}`);
+    let stars = td.querySelectorAll(".star");
+
+    stars.forEach((s, i) => {
+        s.classList.toggle("selected", i < value);
+    });
+}
+
+
+/* ============================
+      SUBMIT FEEDBACK
+   ============================ */
+function submitFeedback() {
+    alert("Feedback submitted successfully!");
+    window.location.href = "student-dashboard.html";
+}
+</script>
+
+</body>
+</html>

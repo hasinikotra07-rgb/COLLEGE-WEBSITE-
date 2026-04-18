@@ -1,0 +1,105 @@
+body{
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg,#e0ecff,#f4f6ff);
+}
+
+/* Sidebar */
+
+.sidebar{
+    width:230px;
+    height:100vh;
+    position:fixed;
+    background: linear-gradient(180deg,#4b6cb7,#182848);
+    padding-top:20px;
+    color:white;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:15px 25px;
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.2);
+    padding-left:35px;
+}
+
+/* Main */
+
+.main{
+    margin-left:230px;
+    padding:30px;
+}
+
+/* Header */
+
+.header{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    margin:0;
+    color:#333;
+}
+
+/* Cards */
+
+.cards{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* Card Style */
+
+.card{
+    padding:30px;
+    border-radius:12px;
+    color:white;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* Different Colors */
+
+.attendance{
+    background:linear-gradient(45deg,#ff7e5f,#feb47b);
+}
+
+.logbook{
+    background:linear-gradient(45deg,#43cea2,#185a9d);
+}
+
+.feedback{
+    background:linear-gradient(45deg,#ff9966,#ff5e62);
+}
+
+.suggestion{
+    background:linear-gradient(45deg,#36d1dc,#5b86e5);
+}
+
+.card h3{
+    margin-top:0;
+}
+
+.card p{
+    margin-bottom:0;
+}

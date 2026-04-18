@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HOD Module</title>
+  <link rel="stylesheet" href="css/manage.css">
+</head>
+
+<body data-module="hod" onload="loadData('hod'); hasBranch=true;">
+<div class="container">
+  <h2>HOD List</h2>
+
+  <button onclick="addItem()">Add HOD</button>
+  <button onclick="modifyAll()">Modify All</button>
+  <button onclick="deleteAll()">Delete All</button>
+  <button id="saveBtn" onclick="saveAll()">
+    OK / Save
+  </button>
+<br><br>
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>HOD Name</th>
+        <th>Branch</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+      <button id="saveBtn" style="display:none">save</button>
+  </table>
+</div>
+
+<script src="js/manage.js"></script>
+</body>
+</html>

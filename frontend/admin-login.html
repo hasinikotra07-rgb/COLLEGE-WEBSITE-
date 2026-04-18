@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="css/hod-login.css">
+</head>
+
+<body>
+  <div class="login-box">
+    <h2>Admin Login</h2>
+
+    <form id="adminLoginForm">
+      <input 
+        type="text" 
+        id="username" 
+        name="username" 
+        placeholder="Username" 
+        required
+      >
+
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        placeholder="Password" 
+        required
+      >
+
+      <button type="submit">Login</button>
+    </form>
+
+    <!-- MESSAGE AREA -->
+    <p id="msg"></p>
+  </div>
+
+  <!-- SCRIPT -->
+<script src="js/admin-login.js">
+function login() {
+    fetch("http://127.0.0.1:5000/admin/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.status === "success") {
+            document.getElementById("msg").innerHTML = "Login Successful";
+            window.location.href = "admin-dashboard.html";
+        } else {
+            document.getElementById("msg").innerHTML = "Invalid Credentials";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

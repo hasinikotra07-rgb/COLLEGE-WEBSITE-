@@ -1,0 +1,169 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.header {
+    background: black;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.college-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* CONTENT */
+.content {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* LOGO */
+.logo-box img {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.login-buttons {
+    margin: 25px 0;
+}
+
+.btn {
+    background: #1e4db7;
+    color: white;
+    padding: 12px 30px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.login-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Common button style */
+.login-btn {
+    background-color: #2f6fe4;
+    color: #fff;
+    padding: 10px 22px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    min-width: 160px;   /* SAME WIDTH */
+    text-align: center;
+}
+
+/* Dropdown wrapper */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown menu */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;        /* SAME WIDTH AS BUTTON */
+    background-color: #2f6fe4;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+/* Dropdown items */
+.dropdown-content a {
+    color: white;
+    padding: 10px 0;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+/* Hover effects */
+.dropdown-content a:hover {
+    background-color: #1f55c8;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* NOTIFICATIONS */
+.notification-box {
+    width: 250px;
+    margin-top: -250px;
+    margin-left: -200px auto;
+    border: 1px solid #ccc;
+}
+
+.notification-header {
+    background: #1e4db7;
+    color: white;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.notification-content ul {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+}
+
+.notification-content li {
+    padding: 6px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.view-more {
+    background: #f1f1f1;
+    padding: 8px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+    background: #1e4db7;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+
+
+/* common services */
+.navbar {
+  background: #0b2c5f;
+  padding: 12px;
+  text-align: center;
+}
+.navbar a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.navbar a:hover {
+  text-decoration: underline;
+}/*  end common services */

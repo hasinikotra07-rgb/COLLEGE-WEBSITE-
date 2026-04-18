@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="css/hod-login.css">
+
+<style>
+    body {
+        background:#f2f2f2;
+        font-family: Arial, sans-serif;
+    }
+
+    .dashboard {
+        width:90%;
+        margin:auto;
+        margin-top:40px;
+    }
+
+    h1 {
+        text-align:center;
+        margin-bottom:30px;
+        color:#333;
+        font-size:32px;
+    }
+
+    .card-container {
+        display:flex;
+        justify-content:center;
+        gap:25px;
+        margin-bottom:40px;
+    }
+
+    .card {
+        width:220px;
+        height:120px;
+        background:white;
+        border-radius:12px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:20px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    .card:hover {
+        transform:scale(1.05);
+        background:#eef3ff;
+    }
+
+    #contentBox {
+        width:80%;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.2);
+        min-height:200px;
+        font-size:18px;
+    }
+
+    table {
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+    }
+
+    th, td {
+        border:1px solid #ccc;
+        padding:10px;
+        text-align:center;
+    }
+
+    th {
+        background:#eee;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Welcome Student</h1>
+
+    <!-- ======= 3 Cards ======= -->
+    <div class="card-container">
+
+        <div class="card" onclick="showAttendance()">View Attendance</div>
+
+        <div class="card" onclick="openFeedback()">Student Feedback</div>
+
+        <div class="card" onclick="showSuggestion()">Student Suggestion</div>
+
+    </div>
+
+    <!-- ======= Content Section (Changes on Click) ======= -->
+    <div id="contentBox">
+        <p>Select any option above 👆</p>
+    </div>
+
+</div>
+
+<script>
+
+// ======= SHOW ATTENDANCE =======
+function showAttendance() {
+    document.getElementById("contentBox").innerHTML = `
+        <h2>Your Attendance</h2>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Attendance (%)</th>
+            </tr>
+            <tr><td>Maths</td><td>85%</td></tr>
+            <tr><td>Physics</td><td>78%</td></tr>
+            <tr><td>C Programming</td><td>90%</td></tr>
+        </table>
+    `;
+}
+
+
+// ======= SUGGESTIONS FORM =======
+function showSuggestion() {
+    document.getElementById("contentBox").innerHTML = `
+        <h2>Suggestion Box</h2>
+
+        <textarea id="suggestionText" rows="6" style="width:95%; padding:10px;" placeholder="Write your suggestion..."></textarea><br><br>
+
+        <button style="padding:10px 20px;" onclick="submitSuggestion()">Submit Suggestion</button>
+       
+    `;
+}
+
+function submitSuggestion() {
+    const suggestion = document.getElementById("suggestionText").value;
+    if (suggestion.trim() === "") {
+        alert("Please enter a suggestion.");
+        return;
+    }
+    alert("Suggestion submitted successfully!");
+
+    window.location.href = "student-dashboard.html";
+}
+
+</script>
+
+<script>
+  function generateStars() {
+  document.querySelectorAll(".rating").forEach(cell => {
+    cell.innerHTML = ""; // clear existing
+
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement("span");
+      star.innerHTML = "★";
+      star.style.fontSize = "22px";
+      star.style.cursor = "pointer";
+      star.style.color = "#ccc";
+      star.dataset.value = i;
+
+      star.addEventListener("click", function () {
+        const stars = cell.querySelectorAll("span");
+
+        stars.forEach(s => s.style.color = "#ccc"); // reset
+
+        for (let j = 0; j < i; j++) {
+          stars[j].style.color = "gold"; // highlight stars
+        }
+      });
+
+      cell.appendChild(star);
+    }
+  });
+}
+function openFeedback() {
+    window.location.href = "feedback.html";
+}
+
+
+</script>
+</body>
+</html>

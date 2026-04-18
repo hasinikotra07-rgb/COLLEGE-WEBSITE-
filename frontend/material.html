@@ -1,0 +1,53 @@
+<h2>Upload Study Material</h2>
+
+<input type="text" id="facultyName" placeholder="Faculty Name"><br><br>
+<input type="text" id="branch" placeholder="Branch"><br><br>
+
+<input type="file" id="pdfFile" accept=".pdf"><br><br>
+<button type="button" onclick="uploadMaterial()">Upload PDF</button>
+
+<h3>Uploaded Materials</h3>
+<ul id="materialList"></ul>
+
+<script>
+function uploadMaterial() {
+  const facultyName = document.getElementById("facultyName").value;
+  const branch = document.getElementById("branch").value;
+  const fileInput = document.getElementById("pdfFile");
+
+  if (!fileInput.files.length) {
+    alert("Select a PDF first");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("facultyName", facultyName);
+  formData.append("branch", branch);
+  formData.append("pdf", fileInput.files[0]);
+
+  fetch("http://localhost:5000/material/upload", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message);
+    loadMaterials(facultyName, branch);
+  })
+  .catch(err => alert("Upload failed"));
+}
+
+function loadMaterials(facultyName, branch) {
+  fetch(`http://localhost:5000/material/list?faculty=${facultyName}&branch=${branch}`)
+    .then(res => res.json())
+    .then(files => {
+      const ul = document.getElementById("materialList");
+      ul.innerHTML = "";
+      files.forEach(file => {
+        const li = document.createElement("li");
+        li.innerHTML = `<a href="http://localhost:5000/${file}" target="_blank">${file}</a>`;
+        ul.appendChild(li);
+      });
+    });
+}
+</script>

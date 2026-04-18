@@ -1,0 +1,136 @@
+<head>
+<title>Faculty Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="header">
+<h2>Faculty</h2>
+WELCOME
+<h3 >
+<span id="facultyName"></span>
+(<span id="department"></span>)</h3>
+</div>
+<div class="navbar">
+<button onclick="openAttendance()">Take Attendance</button>
+<button onclick="logbook()">Log Book</button>
+<button onclick="materials()">Study Materials</button>
+<button onclick="feedback()">Feedback</button>
+<button onclick="suggestion()">Suggestion</button>
+</div>
+
+<script>
+  document.getElementById("facultyName").innerText =
+    localStorage.getItem("facultyName");
+
+document.getElementById("department").innerText =
+    localStorage.getItem("department");
+  
+const faculty = JSON.parse(localStorage.getItem("faculty"));
+document.getElementById("facultyName").innerText = "Welcome " + faculty.name;
+document.getElementById("facultyBranch").innerText = "Branch: " + faculty.branch;
+
+const id = localStorage.getItem("faculty_id");
+
+function attendance() {
+  fetch("http://localhost:5000/faculty/attendance", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ faculty_id:id, date:"2026-01-29", status:"Present" })
+  });
+}
+
+function logbook() {
+  fetch("http://localhost:5000/faculty/logbook", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ faculty_id:id, content:"Today class taken" })
+  });
+}
+
+function materials() {
+  
+    fetch("http://localhost:5000/faculty/materials", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            faculty_id: 1,
+            title: "Unit 1 Notes",
+            link: "unit1.pdf"
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        loadMaterials();
+    });
+}
+
+function loadMaterials() {
+    fetch("http://localhost:5000/faculty/materials")
+    .then(res => res.json())
+    .then(data => {
+        let html = "";
+        data.forEach(m => {
+            html += `<p>${m.title} - <a href="${m.link}" target="_blank">View</a></p>`;
+        });
+        document.getElementById("materialsList").innerHTML = html;
+    });
+}
+
+loadMaterials(); // auto load on page open
+
+
+function feedback() {
+  fetch("http://localhost:5000/faculty/feedback", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ faculty_id:id, message:"Good students" })
+  });
+}
+
+function suggestion() {
+  fetch("http://localhost:5000/faculty/suggestion", {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ faculty_id:id, message:"Need lab upgrade" })
+  });
+}
+</script>
+<script>
+  console.log("Faculty dashboard JS loaded");
+
+  const facultyId = localStorage.getItem("faculty_id");
+
+  
+    
+  
+
+
+  function openAttendance() {
+    window.location.href = "attendance.html";
+  }
+
+
+    
+
+  function logbook() {
+  
+  window.location.href = "logbook.html";
+
+  }
+
+  function materials() {
+    window.location.href = "material.html";
+  }
+
+  function feedback() {
+    window.location.href = "feedback.html";
+  }
+
+  function suggestion() {
+    window.location.href = "suggestion.html";
+  }
+</script>
+</body>

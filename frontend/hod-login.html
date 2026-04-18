@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>HOD Login</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.login-box{
+background:white;
+padding:30px;
+border-radius:8px;
+width:320px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#2c3e50;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a242f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>HOD Login</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<input type="text" id="department" placeholder="Enter Department">
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let name = document.getElementById("name").value
+let password = document.getElementById("password").value
+let department = document.getElementById("department").value
+
+
+fetch("http://127.0.0.1:5000/hod-login",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name:name,
+password:password,
+department:department
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.status=="success"){
+
+// Redirect to dashboard
+window.location.href="hod-dashboard.html?dept="+department
+
+}
+
+else{
+
+document.getElementById("msg").innerText="Invalid Login"
+
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

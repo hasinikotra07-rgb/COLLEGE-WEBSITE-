@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="css/manage.css">
+</head>
+<body data-module="students">
+
+<div class="container">
+
+    <h2>Student Management</h2>
+
+    <!-- Filters -->
+    <div class="filters">
+        <select id="branchFilter">
+            <option value="">Select Branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>CIVIL</option>
+            <option>MECH</option>
+        </select>
+
+        <select id="yearFilter">
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+        </select>
+    </div>
+
+    <!-- Action Buttons -->
+  <!---- <div class="actions">
+        <button onclick="addStudent()">Add</button>
+        <button onclick="enableModifyAll()">Modify All</button>
+        <button onclick="saveAll()">OK</button>
+        <button onclick="deleteAll()">Delete All</button>
+    </div>
+-->
+    <!-- Student Table -->
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>PIN</th>
+                <th>BRANCH</th>
+                <th>YEAR</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <button onclick="addStudent()" style="margin-right: 10px;">add</button>   
+            <button onclick="enableModifyAll()" style="margin-right: 10px;">Modify All</button>
+            <button onclick="saveAll()"style="margin-right: 10px;">OK</button>
+            <button onclick="deleteAll()">Delete All</button><br>
+            
+        </tbody>
+        </br>
+
+        <button id="saveBtn" style="display: none"> Save</button>
+    </table>
+
+</div>
+
+<script src="js/studentsmanage.js"></script>
+</body>
+</html>

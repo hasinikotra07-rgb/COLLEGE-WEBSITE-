@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Login</title>
+  <link rel="stylesheet" href="css/hod-login.css">
+</head>
+
+<body>
+
+<div class="login-box">
+  <h2>Student Login</h2>
+
+  <!-- PIN INPUT -->
+   <p style="color: rgb(21, 21, 155); text-align: left;">Enter your PIN:</p>
+  <input type="text" id="pin" placeholder="PIN" maxlength="12" required>
+
+  <!-- CAPTCHA CANVAS -->
+  <canvas id="captcha" width="150" height="40" style="border:1px solid #ccc;"></canvas>
+
+  <br><br>
+
+  <!-- REFRESH CAPTCHA BUTTON -->
+  <button type="button" onclick="generateCaptcha()">Refresh Captcha</button>
+
+  <!-- ENTER CAPTCHA -->
+  <input type="text" id="captchaInput" placeholder="Enter Captcha">
+
+  <!-- LOGIN BUTTON -->
+  <button type="button" onclick="loginStudent()">Login</button>
+</div>
+
+
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/captcha.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+function clearLoginForm() {
+    const pin = document.getElementById("pin");
+    const cap = document.getElementById("captchaInput");
+
+    if (pin) pin.value = "";
+    if (cap) cap.value = "";
+    generateCaptcha();
+}
+
+/* Method 1: When page is loaded from BACK-FORWARD CACHE */
+window.addEventListener("pageshow", function(event) {
+    clearLoginForm();
+});
+
+/* Method 2: Android Back Button (visibilitychange triggers) */
+document.addEventListener("visibilitychange", function() {
+    if (!document.hidden) {
+        clearLoginForm();
+    }
+});
+</script>
+
+</body>
+</html>

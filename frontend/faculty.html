@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Faculty Module</title>
+  <link rel="stylesheet" href="css/manage.css">
+</head>
+
+<body  data-module="faculty" onload="loadData('faculty'); hasBranch=true;">
+<div class="container">
+  <h2>Faculty List</h2>
+
+  <button onclick="addItem()">Add Faculty</button>
+  <button onclick="modifyAll()">Modify All</button>
+  <button onclick="deleteAll()">Delete All</button>
+  <button id="saveBtn" onclick="saveAll()">save</button>
+  
+<br><br>
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>Faculty Name</th>
+        <th>Department</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+    <button id="saveBtn" style="display:none">save</button>
+  </table>
+</div>
+
+<script src="js/manage.js"></script>
+</body>
+</body>
+</html>

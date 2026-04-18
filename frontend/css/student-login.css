@@ -1,0 +1,30 @@
+.student-page {
+  width: 450px;
+  margin: 60px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.student-page table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.student-page th,
+.student-page td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
+
+.menu-buttons {
+  margin-top: 20px;
+}
+
+.menu-buttons button {
+  margin: 5px;
+  padding: 10px 15px;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Faculty Logbook</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f4f8;
+    }
+    .box {
+      width: 400px;
+      margin: 60px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px;
+    }
+    button {
+      background: #4e54c8;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Faculty Logbook</h2>
+
+  <input id="subject" placeholder="Subject Name">
+  <input id="period" placeholder="Period">
+  <textarea id="topic" placeholder="Topic Covered"></textarea>
+
+  <button onclick="submitLogbook()">Submit Logbook</button>
+</div>
+
+<script>
+  function submitLogbook() {
+    const facultyId = localStorage.getItem("faculty_id");
+
+    fetch("http://localhost:5000/faculty/logbook", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        faculty_id: facultyId,
+        subject: document.getElementById("subject").value,
+        period: document.getElementById("period").value,
+        topic: document.getElementById("topic").value,
+        date: new Date().toISOString().slice(0,10)
+      })
+    })
+    .then(res => res.json())
+    .then(() => alert("✅ Logbook saved"))
+    .catch(() => alert("❌ Failed to save logbook"));
+  }
+</script>
+
+</body>
+</html>

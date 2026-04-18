@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Faculty Login</title>
+<link rel="stylesheet" href="css/hod-login.css">
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Faculty Login</h2>
+
+<input type="text" id="name" placeholder="Faculty Name" required><br><br>
+
+<input type="password" id="password" placeholder="Password" required><br><br>
+
+<select id="department">
+<option value="" disabled selected>Select Department</option>
+<option value="CSE">CSE</option>
+<option value="PHARMACY">PHARMACY</option>
+<option value="MECH">MECH</option>
+<option value="CIVIL">CIVIL</option>
+<option value="EEE">EEE</option>
+</select>
+
+<br><br>
+
+<button type="button" onclick="login()">Login</button>
+
+<script>
+
+function login() {
+
+const name = document.getElementById("name").value;
+const password = document.getElementById("password").value;
+const department = document.getElementById("department").value;
+
+fetch("http://localhost:5000/faculty-login", {
+
+method: "POST",
+
+headers: {
+"Content-Type": "application/json"
+},
+
+body: JSON.stringify({
+name: name,
+password: password,
+department: department
+})
+
+})
+
+.then(response => response.json())
+
+.then(data => {
+
+if (data.status === "success") {
+
+localStorage.setItem("facultyName", data.faculty);
+localStorage.setItem("department", data.department);
+
+window.location.href = "faculty-dashboard.html";
+
+}
+else {
+
+alert("Invalid Faculty Login");
+
+}
+
+})
+
+.catch(error => {
+
+console.error("Login error:", error);
+alert("An error occurred");
+
+});
+
+}
+
+</script>
+
+</div>
+
+</body>
+</html>

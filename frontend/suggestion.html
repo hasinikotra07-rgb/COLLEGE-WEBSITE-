@@ -1,0 +1,47 @@
+<h2>Faculty Suggestions</h2>
+
+<input type="text" id="facultyName" placeholder="Faculty Name"><br><br>
+<input type="text" id="branch" placeholder="Branch"><br><br>
+
+<textarea id="suggestionText" placeholder="Write your suggestion here" rows="5" cols="50"></textarea><br><br>
+
+<button type="button" onclick="submitSuggestion()">Submit Suggestion</button>
+
+<h3>Previous Suggestions</h3>
+<ul id="suggestionList"></ul>
+
+<script>
+  
+function submitSuggestion() {
+  const facultyName = document.getElementById("facultyName").value;
+  const branch = document.getElementById("branch").value;
+  const text = document.getElementById("suggestionText").value;
+
+  fetch("http://localhost:5000/suggestion/add", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ facultyName, branch, text })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message);
+    loadSuggestions(facultyName, branch);
+  })
+  .catch(err => alert("Error saving suggestion"));
+}
+
+function loadSuggestions(facultyName, branch) {
+  fetch(`http://localhost:5000/suggestion/list?faculty=${facultyName}&branch=${branch}`)
+    .then(res => res.json())
+    .then(list => {
+      const ul = document.getElementById("suggestionList");
+      ul.innerHTML = "";
+      list.forEach(s => {
+        const li = document.createElement("li");
+        li.innerHTML = `<b>${s.date}</b>: ${s.text}`;
+        ul.appendChild(li);
+      });
+    });
+}
+
+</script>
